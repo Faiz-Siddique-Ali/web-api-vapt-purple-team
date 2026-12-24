@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>VAPT Report — OWASP Juice Shop (Purple-Team Template)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 9.4pt; line-height: 1.44; color: #000; background: #e5e7eb; }
+    .toolbar { max-width: 210mm; margin: 14px auto 0; padding: 10px 16px; background: #000; color: #fff; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; font-size: 8.8pt; }
+    .toolbar button { background: #fff; color: #000; border: none; padding: 6px 14px; border-radius: 4px; font-weight: 700; cursor: pointer; }
+    .doc { max-width: 210mm; margin: 12px auto 30px; background: #fff; padding: 16mm 15mm; box-shadow: 0 4px 18px rgba(0,0,0,.12); }
+    .cover { border: 2px solid #000; padding: 28mm 16mm; min-height: 245mm; display: flex; flex-direction: column; justify-content: space-between; page-break-after: always; }
+    .kicker { font-size: 8.5pt; letter-spacing: 1.6px; text-transform: uppercase; font-weight: 700; border-bottom: 1.5px solid #000; display: inline-block; padding-bottom: 4px; }
+    h1 { font-size: 24pt; margin-top: 12px; line-height: 1.15; }
+    h2 { font-size: 13pt; border-bottom: 2px solid #000; padding-bottom: 3px; margin: 16px 0 8px; page-break-after: avoid; }
+    h3 { font-size: 10.2pt; margin: 10px 0 4px; border-left: 3px solid #000; padding-left: 7px; page-break-after: avoid; }
+    p { margin-bottom: 6px; }
+    ul, ol { padding-left: 18px; margin-bottom: 6px; }
+    li { margin-bottom: 2.5px; }
+    table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 8.5pt; break-inside: avoid; }
+    th, td { border: 1px solid #000; padding: 5px 6px; text-align: left; vertical-align: top; }
+    th { background: #efefef; }
+    pre { font-family: Consolas, monospace; font-size: 8pt; background: #f5f5f5; border: 1px solid #888; border-left: 3px solid #000; padding: 6px 8px; margin: 5px 0 8px; white-space: pre-wrap; word-break: break-word; break-inside: avoid; }
+    .finding { border: 1px solid #000; padding: 9px 11px; margin: 10px 0; break-inside: avoid; }
+    .finding-head { border-bottom: 1px solid #000; padding-bottom: 4px; margin-bottom: 6px; display: flex; justify-content: space-between; font-weight: 700; gap: 8px; }
+    .todo { background: #fef3c7; color: #78350f; padding: 0 3px; }
+    .pb { page-break-before: always; }
+    @page { size: A4 portrait; margin: 13mm; }
+    @media print {
+      body { background: #fff; }
+      .toolbar { display: none !important; }
+      .doc { max-width: none; margin: 0; padding: 0; box-shadow: none; }
+      .cover { min-height: 264mm; padding: 24mm 15mm; }
+      .todo { background: transparent; color: inherit; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span><strong>Template:</strong> Replace every highlighted <span style="background:#fef3c7;color:#78350f;padding:0 3px;">[TODO]</span> with your real Juice Shop findings &amp; screenshots, then print to PDF.</span>
+    <button onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <div class="doc">
+    <section class="cover">
+      <div>
+        <div class="kicker">Vulnerability Assessment &amp; Penetration Testing Report</div>
+        <h1>OWASP Juice Shop — Web &amp; API VAPT Report</h1>
+        <p style="font-size:11pt;margin-top:8px;color:#333;">With Purple-Team Detection Verification (Wireshark / Wazuh Lab)</p>
+        <table style="margin-top:24px;">
+          <tr><th style="width:32%">Assessed Target</th><td>Localhost Lab: <code>http://127.0.0.1:3000</code> (OWASP Juice Shop)</td></tr>
+          <tr><th>Assessment Type</th><td>Black/Grey-Box Web Application &amp; API VAPT (Authorized Lab)</td></tr>
+          <tr><th>Standards Used</th><td>OWASP WSTG, OWASP Top 10, CVSS v3.1</td></tr>
+          <tr><th>Assessor</th><td>Faiz S — <a href="https://github.com/Faiz-Siddique-Ali" style="color:#000;">github.com/Faiz-Siddique-Ali</a></td></tr>
+          <tr><th>Assessment Dates</th><td><span class="todo">[TODO: DD MMM YYYY – DD MMM YYYY]</span></td></tr>
+          <tr><th>Document Status</th><td><span class="todo">[TODO: Draft / Final v1.0]</span></td></tr>
+        </table>
+      </div>
+      <div style="border-top:1px solid #000;padding-top:8px;font-size:8.4pt;">
+        <strong>Authorization Notice:</strong> All testing documented in this report was conducted exclusively against a locally hosted, intentionally vulnerable training application (OWASP Juice Shop) bound to <code>127.0.0.1</code>.
+      </div>
+    </section>
+
+    <h2>1. Executive Summary</h2>
+    <p>
+      This report presents the findings from an end-to-end Web Application and API security assessment performed on a local lab instance of <strong>OWASP Juice Shop</strong>.
+      Testing combined manual proxy-assisted analysis in <strong>Burp Suite Community</strong>, targeted enumeration via <strong>ffuf</strong>, and defensive verification using <strong>Wireshark</strong> (and optional <strong>Wazuh SIEM</strong> logs) to map each vulnerability to practical detection signals.
+    </p>
+    <table>
+      <thead>
+        <tr><th>Critical</th><th>High</th><th>Medium</th><th>Low</th><th>Informational</th><th>Total Verified</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="todo">[X]</span></td>
+          <td><span class="todo">[X]</span></td>
+          <td><span class="todo">[X]</span></td>
+          <td><span class="todo">[X]</span></td>
+          <td><span class="todo">[X]</span></td>
+          <td><strong><span class="todo">[Total]</span></strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>2. Scope &amp; Methodology</h2>
+    <ul>
+      <li><strong>In-Scope Asset:</strong> <code>http://127.0.0.1:3000</code> (Web UI + REST API endpoints under <code>/api/</code> and <code>/rest/</code>)</li>
+      <li><strong>Out-of-Scope:</strong> All external hosts, public domains, and non-lab networks.</li>
+      <li><strong>Methodology:</strong> OWASP WSTG phases — Information Gathering, Config Review, Auth/Session, Authorization (IDOR), Input Validation (SQLi/XSS), API Review, and Purple-Team Log Verification.</li>
+      <li><strong>Tools:</strong> Burp Suite Community, <code>ffuf</code>, OWASP ZAP, Browser DevTools, Wireshark, Wazuh SIEM (optional).</li>
+    </ul>
+
+    <h2>3. Findings Summary Table</h2>
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Finding Title</th><th>WSTG Ref</th><th>Severity</th><th>CVSS v3.1</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>F-01</td><td>SQL Injection (<span class="todo">[Endpoint]</span>)</td><td>WSTG-INPV-05</td><td><span class="todo">[High/Critical]</span></td><td><span class="todo">[Score]</span></td><td>Open</td></tr>
+        <tr><td>F-02</td><td>IDOR / Broken Access Control (<span class="todo">[Endpoint]</span>)</td><td>WSTG-ATHZ-04</td><td><span class="todo">[High]</span></td><td><span class="todo">[Score]</span></td><td>Open</td></tr>
+        <tr><td>F-03</td><td>Cross-Site Scripting (<span class="todo">[Type &amp; Endpoint]</span>)</td><td>WSTG-INPV-01/02</td><td><span class="todo">[Medium/High]</span></td><td><span class="todo">[Score]</span></td><td>Open</td></tr>
+        <tr><td>F-04</td><td>Exposed Admin / Hidden Route (<span class="todo">[Path]</span>)</td><td>WSTG-ATHZ-02</td><td><span class="todo">[High/Medium]</span></td><td><span class="todo">[Score]</span></td><td>Open</td></tr>
+        <tr><td>F-05</td><td>Sensitive Data Exposure / Misconfig</td><td>WSTG-CONF-04</td><td><span class="todo">[Medium]</span></td><td><span class="todo">[Score]</span></td><td>Open</td></tr>
+      </tbody>
+    </table>
+
+    <h2 class="pb">4. Detailed Findings &amp; Purple-Team Verification</h2>
+
+    <div class="finding">
+      <div class="finding-head">
+        <span>F-01: SQL Injection — <span class="todo">[Exact Endpoint]</span></span>
+        <span><span class="todo">[Severity | CVSS v3.1 Vector &amp; Score]</span></span>
+      </div>
+      <p><strong>WSTG Ref:</strong> WSTG-INPV-05 &nbsp;|&nbsp; <strong>Affected URL:</strong> <code><span class="todo">[TODO: GET/POST http://127.0.0.1:3000/...]</span></code></p>
+      <p><strong>Description:</strong> <span class="todo">[TODO: Explain why input alters SQL query logic based on your verified test.]</span></p>
+      <p><strong>Steps to Reproduce (PoC):</strong></p>
+      <ol>
+        <li><span class="todo">[TODO: Step 1 — capture request in Burp Suite]</span></li>
+        <li><span class="todo">[TODO: Step 2 — payload sent and response observed]</span></li>
+      </ol>
+      <pre><span class="todo">[TODO: Paste redacted HTTP request &amp; response snippet]</span></pre>
+      <p><strong>Business Impact:</strong> <span class="todo">[TODO: Unauthorized auth bypass / data extraction / integrity risk.]</span></p>
+      <p><strong>Remediation:</strong> Use parameterized queries / prepared statements, least-privilege DB accounts, and suppress verbose DB errors.</p>
+      <p><strong>Purple-Team Detection Note:</strong> <span class="todo">[TODO: Paste exact Wireshark filter/observation and SIEM query trigger.]</span></p>
+    </div>
+
+    <div class="finding">
+      <div class="finding-head">
+        <span>F-02: IDOR / Broken Access Control — <span class="todo">[Exact Endpoint]</span></span>
+        <span><span class="todo">[Severity | CVSS v3.1 Vector &amp; Score]</span></span>
+      </div>
+      <p><strong>WSTG Ref:</strong> WSTG-ATHZ-04 &nbsp;|&nbsp; <strong>Affected URL:</strong> <code><span class="todo">[TODO: e.g., /rest/basket/{id}]</span></code></p>
+      <p><strong>Description:</strong> <span class="todo">[TODO: Explain missing server-side ownership validation between User A and User B.]</span></p>
+      <p><strong>Steps to Reproduce (PoC):</strong></p>
+      <ol>
+        <li><span class="todo">[TODO: Step 1 — log in as User A, note own resource ID]</span></li>
+        <li><span class="todo">[TODO: Step 2 — replace ID with User B's ID in Burp Repeater, verify 200 OK]</span></li>
+      </ol>
+      <pre><span class="todo">[TODO: Paste redacted HTTP request &amp; response snippet]</span></pre>
+      <p><strong>Business Impact:</strong> <span class="todo">[TODO: Unauthorized read/modification of another user's private data.]</span></p>
+      <p><strong>Remediation:</strong> Enforce server-side authorization verifying <code>resource.owner_id == session.user_id</code> on every endpoint.</p>
+      <p><strong>Purple-Team Detection Note:</strong> <span class="todo">[TODO: Document burst of sequential resource IDs for one session token.]</span></p>
+    </div>
+
+    <div class="finding">
+      <div class="finding-head">
+        <span>F-03: Cross-Site Scripting (XSS) — <span class="todo">[Type &amp; Endpoint]</span></span>
+        <span><span class="todo">[Severity | CVSS v3.1 Vector &amp; Score]</span></span>
+      </div>
+      <p><strong>WSTG Ref:</strong> WSTG-INPV-01 / 02 &nbsp;|&nbsp; <strong>Affected URL:</strong> <code><span class="todo">[TODO: exact URL / parameter]</span></code></p>
+      <p><strong>Description:</strong> <span class="todo">[TODO: Describe reflection/storage/DOM sink and execution context.]</span></p>
+      <p><strong>Steps to Reproduce (PoC):</strong> <span class="todo">[TODO: List steps using harmless payload + attach screenshot reference from evidence/.]</span></p>
+      <p><strong>Business Impact:</strong> Session/action hijacking, phishing overlays, or client-side data theft within victim browser origin.</p>
+      <p><strong>Remediation:</strong> Context-aware output encoding, safe sanitization (e.g., DOMPurify), strict CSP, and <code>HttpOnly</code> cookies.</p>
+      <p><strong>Purple-Team Detection Note:</strong> <span class="todo">[TODO: Document Wireshark/log pattern and CSP violation visibility.]</span></p>
+    </div>
+
+    <p style="font-size:8.6pt;margin-top:8px;"><em>Duplicate the <code>.finding</code> block above for F-04, F-05, and any additional verified findings (e.g., hidden admin route, exposed backup/config files, weak JWT/auth controls).</em></p>
+
+    <h2>5. Remediation Roadmap &amp; Retest Checklist</h2>
+    <table>
+      <thead>
+        <tr><th>Priority</th><th>Action Item</th><th>Owner</th><th>Retest Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Immediate (P1)</td><td>Fix all Critical/High injection &amp; access control bugs (F-01, F-02)</td><td>Backend Team</td><td>Pending</td></tr>
+        <tr><td>Short-Term (P2)</td><td>Output encoding, CSP, cookie flags, and exposed route hardening</td><td>Frontend / DevOps</td><td>Pending</td></tr>
+        <tr><td>Ongoing (P3)</td><td>Add SIEM alerts from <code>rules/detection_notes.md</code> &amp; CI security scans</td><td>SOC / AppSec</td><td>Pending</td></tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
